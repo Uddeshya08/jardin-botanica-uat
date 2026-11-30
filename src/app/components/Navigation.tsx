@@ -18,6 +18,7 @@ import { usePathname, useRouter } from "next/navigation"
 import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import { SearchMegaMenu } from "./SearchMegaMenu"
+import { HandRitualEarlyAccessDialog } from "./HandRitualEarlyAccessDialog"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog"
 
 // Module-scoped flag so the nav intro animation plays at most once per
@@ -29,6 +30,7 @@ let hasPlayedNavIntro = false
 // Temporary menu switches; pages and Contentful links remain available.
 const SHOW_MATERIAL_ARCHIVE_MENU = false
 const ENABLE_BODY_HANDS_ALL_PRODUCTS = false
+const isBodyHandsMenu = (name: string) => /body/i.test(name) && /hand/i.test(name)
 
 interface DropdownItem {
   label: string
@@ -101,6 +103,7 @@ export function Navigation({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [mobileActiveDropdown, setMobileActiveDropdown] = useState<string | null>(null)
   const [showLoginDialog, setShowLoginDialog] = useState(false)
+  const [showHandRitualDialog, setShowHandRitualDialog] = useState(false)
   const [updatingCartItem, setUpdatingCartItem] = useState<string | null>(null)
   const cartRef = useRef<HTMLDivElement>(null)
   const cartPanelRef = useRef<HTMLDivElement>(null)
@@ -300,7 +303,7 @@ export function Navigation({
 
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
+    if (isMobileMenuOpen || showHandRitualDialog) {
       document.body.style.overflow = "hidden"
     } else {
       document.body.style.overflow = ""
@@ -308,7 +311,15 @@ export function Navigation({
     return () => {
       document.body.style.overflow = ""
     }
-  }, [isMobileMenuOpen])
+  }, [isMobileMenuOpen, showHandRitualDialog])
+
+  const openHandRitualDialog = () => {
+    if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current)
+    setActiveDropdown(null)
+    setMobileActiveDropdown(null)
+    setIsMobileMenuOpen(false)
+    setShowHandRitualDialog(true)
+  }
 
   // Preload dropdown images
   useEffect(() => {
@@ -673,7 +684,20 @@ export function Navigation({
                       onMouseEnter={() => item.dropdown && handleMouseEnter(item.name)}
                       onMouseLeave={handleMouseLeave}
                     >
-                      {item.href === "#" ? (
+                      {isBodyHandsMenu(item.name) ? (
+                        <motion.button
+                          type="button"
+                          aria-haspopup="dialog"
+                          onClick={openHandRitualDialog}
+                          initial={introInitial({ opacity: 0, y: -10 })}
+                          animate={disableAnimations ? undefined : { opacity: 1, y: 0 }}
+                          transition={disableAnimations ? undefined : { delay: 0.4 + index * 0.1, duration: 0.4 }}
+                          className="font-din-arabic text-sm tracking-wider transition-opacity hover:opacity-80 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                          style={{ color: navStyles.textColor }}
+                        >
+                          {item.name}
+                        </motion.button>
+                      ) : item.href === "#" ? (
                         <motion.span
                           initial={introInitial({ opacity: 0, y: -10 })}
                           animate={disableAnimations ? undefined : { opacity: 1, y: 0 }}
@@ -745,10 +769,14 @@ export function Navigation({
                                     .filter((dItem) => dItem.label !== "All Products")
                                     .map((dItem, dIdx) => {
                                       if (dItem.href === "#") {
+                                        const Placeholder = dItem.comingSoon ? "button" : "span"
                                         return (
-                                          <span
+                                          <Placeholder
                                             key={`${dItem.label || "item"}-${dIdx}`}
-                                            className="block px-8 py-4 font-american-typewriter tracking-wide transition-all duration-150 cursor-default"
+                                            type={dItem.comingSoon ? "button" : undefined}
+                                            onClick={dItem.comingSoon ? openHandRitualDialog : undefined}
+                                            aria-haspopup={dItem.comingSoon ? "dialog" : undefined}
+                                            className={`block w-full text-left px-8 py-4 font-american-typewriter tracking-wide transition-all duration-150 ${dItem.comingSoon ? "cursor-pointer hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset" : "cursor-default"}`}
                                             style={{
                                               color: dItem.comingSoon ? "#565b55" : "#9ca3af",
                                               fontSize: "0.95rem",
@@ -775,7 +803,7 @@ export function Navigation({
                                                 </span>
                                               )}
                                             </span>
-                                          </span>
+                                          </Placeholder>
                                         )
                                       }
                                       return (
@@ -1322,21 +1350,27 @@ export function Navigation({
                       if (item.dropdown) {
                         return (
                           <div key={`${item.name || "menu"}-${index}`}>
-                            <button
-                              onClick={() =>
-                                setMobileActiveDropdown(
-                                  mobileActiveDropdown === item.name ? null : item.name
-                                )
-                              }
-                              className="w-full flex items-center justify-between px-4 py-4 text-black font-din-arabic tracking-wider hover:bg-black/5 transition-colors"
-                            >
-                              <span>{item.name}</span>
-                              <ChevronDown
-                                className={`w-4 h-4 transition-transform ${
-                                  mobileActiveDropdown === item.name ? "rotate-180" : ""
-                                }`}
-                              />
-                            </button>
+                            <div className="flex items-center text-black">
+                              <button
+                                type="button"
+                                onClick={() => isBodyHandsMenu(item.name)
+                                  ? openHandRitualDialog()
+                                  : setMobileActiveDropdown(mobileActiveDropdown === item.name ? null : item.name)}
+                                aria-haspopup={isBodyHandsMenu(item.name) ? "dialog" : undefined}
+                                className="flex-1 text-left px-4 py-4 font-din-arabic tracking-wider hover:bg-black/5 transition-colors"
+                              >
+                                {item.name}
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Show ${item.name} categories`}
+                                aria-expanded={mobileActiveDropdown === item.name}
+                                onClick={() => setMobileActiveDropdown(mobileActiveDropdown === item.name ? null : item.name)}
+                                className="p-4 hover:bg-black/5"
+                              >
+                                <ChevronDown className={`w-4 h-4 transition-transform ${mobileActiveDropdown === item.name ? "rotate-180" : ""}`} />
+                              </button>
+                            </div>
                             <AnimatePresence>
                               {mobileActiveDropdown === item.name && (
                                 <motion.div
@@ -1349,10 +1383,14 @@ export function Navigation({
                                   <div className="pl-4 py-2 space-y-1">
                                     {item.dropdown.map((dropdownItem, dIdx) => {
                                       if (dropdownItem.href === "#") {
+                                        const Placeholder = dropdownItem.comingSoon ? "button" : "span"
                                         return (
-                                          <span
+                                          <Placeholder
                                             key={`${dropdownItem.label || "item"}-${dIdx}`}
-                                            className={`block px-4 py-3 font-din-arabic tracking-wide hover:bg-black/5 transition-colors cursor-default ${
+                                            type={dropdownItem.comingSoon ? "button" : undefined}
+                                            onClick={dropdownItem.comingSoon ? openHandRitualDialog : undefined}
+                                            aria-haspopup={dropdownItem.comingSoon ? "dialog" : undefined}
+                                            className={`block w-full text-left px-4 py-3 font-din-arabic tracking-wide hover:bg-black/5 transition-colors ${dropdownItem.comingSoon ? "cursor-pointer" : "cursor-default"} ${
                                               dropdownItem.comingSoon
                                                 ? "text-black/80"
                                                 : "text-black/70"
@@ -1364,7 +1402,7 @@ export function Navigation({
                                                 Coming soon
                                               </span>
                                             )}
-                                          </span>
+                                          </Placeholder>
                                         )
                                       }
                                       return (
@@ -1386,13 +1424,17 @@ export function Navigation({
                         )
                       }
                       if (item.href === "#") {
+                        const Placeholder = isBodyHandsMenu(item.name) ? "button" : "span"
                         return (
-                          <span
+                          <Placeholder
                             key={`${item.name || "menu"}-${index}`}
-                            className="block px-4 py-4 text-black font-din-arabic tracking-wider hover:bg-black/5 transition-colors cursor-default"
+                            type={isBodyHandsMenu(item.name) ? "button" : undefined}
+                            onClick={isBodyHandsMenu(item.name) ? openHandRitualDialog : undefined}
+                            aria-haspopup={isBodyHandsMenu(item.name) ? "dialog" : undefined}
+                            className={`block w-full text-left px-4 py-4 text-black font-din-arabic tracking-wider hover:bg-black/5 transition-colors ${isBodyHandsMenu(item.name) ? "cursor-pointer" : "cursor-default"}`}
                           >
                             {item.name}
-                          </span>
+                          </Placeholder>
                         )
                       }
                       return (
@@ -1437,6 +1479,9 @@ export function Navigation({
           </>
         )}
       </AnimatePresence>
+      {showHandRitualDialog && (
+        <HandRitualEarlyAccessDialog open={showHandRitualDialog} onOpenChange={setShowHandRitualDialog} />
+      )}
       <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
