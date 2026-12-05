@@ -54,7 +54,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
-  const seo = await getPageSEOSanity(`blog-${params.id}`)
+  const seo = await getPageSEOSanity(params.id) || await getPageSEOSanity(`blog-${params.id}`)
   return buildMetadata(seo, {
     title: `${blog.title} | Jardin Botanica`,
     description: blog.description || blog.title,

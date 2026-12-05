@@ -1,5 +1,8 @@
 import { getPageSEOSanity } from "@lib/sanity"
 import { buildMetadata } from "@lib/seo"
+import { productStructuredData } from "@lib/structured-data"
+import { getSEOBaseURL } from "@lib/util/env"
+import JsonLd from "@modules/common/components/json-ld"
 import {
     getAfterlifeSectionByKey,
     getAfterlifeSectionByProductHandle,
@@ -84,7 +87,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         notFound();
     }
 
-    const seo = await getPageSEOSanity(`product-${handle}`)
+    const seo = await getPageSEOSanity(handle) || await getPageSEOSanity(`product-${handle}`)
     return buildMetadata(seo, {
         title: `${product.title} | Jardin Botanica`,
         description: product.description || product.title,
@@ -374,6 +377,8 @@ export default async function ProductPage(props: Props) {
     const giftOption = hasGiftOption ? { enabled: true } : null;
 
     return (
+        <>
+        <JsonLd data={productStructuredData(pricedProduct, new URL(`/${params.countryCode}/products/${params.handle}`, getSEOBaseURL()).href)} />
         <ProductTemplate
             product={pricedProduct}
             region={region}
@@ -388,5 +393,6 @@ export default async function ProductPage(props: Props) {
             productInfoPanels={productInfoPanels}
             fromTheLabContent={fromTheLabContent}
         />
+        </>
     );
 }

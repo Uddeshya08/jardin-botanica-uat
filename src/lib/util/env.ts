@@ -4,5 +4,5 @@ export const getBaseURL = () => {
 
 // Public crawler URLs need a production fallback without changing existing app URLs.
 export const getSEOBaseURL = () => {
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://www.jardinbotanica.com"
+  return new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.jardinbotanica.com").origin
 }

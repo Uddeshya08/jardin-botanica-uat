@@ -1,9 +1,10 @@
 import type { HttpTypes } from "@medusajs/types"
 import { type NextRequest, NextResponse } from "next/server"
+import { DEFAULT_COUNTRY, isUtilityPath, repairMalformedPath } from "./lib/util/storefront-url"
 
 const BACKEND_URL = process.env.MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
-const DEFAULT_REGION = process.env.NEXT_PUBLIC_DEFAULT_REGION || "us"
+const DEFAULT_REGION = DEFAULT_COUNTRY
 
 const regionMapCache = {
   regionMap: new Map<string, HttpTypes.StoreRegion>(),
@@ -69,14 +70,10 @@ async function getCountryCode(
   try {
     let countryCode
 
-    const vercelCountryCode = request.headers.get("x-vercel-ip-country")?.toLowerCase()
-
     const urlCountryCode = request.nextUrl.pathname.split("/")[1]?.toLowerCase()
 
     if (urlCountryCode && regionMap.has(urlCountryCode)) {
       countryCode = urlCountryCode
-    } else if (vercelCountryCode && regionMap.has(vercelCountryCode)) {
-      countryCode = vercelCountryCode
     } else if (regionMap.has(DEFAULT_REGION)) {
       countryCode = DEFAULT_REGION
     } else if (regionMap.keys().next().value) {
@@ -97,6 +94,11 @@ async function getCountryCode(
  * Middleware to handle region selection and onboarding status.
  */
 export async function middleware(request: NextRequest) {
+  const repairedPath = repairMalformedPath(request.nextUrl.pathname)
+  if (repairedPath) {
+    return NextResponse.redirect(new URL(`${repairedPath}${request.nextUrl.search}`, request.nextUrl.origin), 308)
+  }
+
   let redirectUrl = request.nextUrl.href
 
   let response = NextResponse.next()
@@ -139,7 +141,7 @@ export async function middleware(request: NextRequest) {
     const queryString = request.nextUrl.search || ""
     return NextResponse.redirect(
       `${request.nextUrl.origin}/${DEFAULT_REGION}${redirectPath}${queryString}`,
-      307
+      308
     )
   }
 
@@ -161,6 +163,10 @@ export async function middleware(request: NextRequest) {
         headers: requestHeaders,
       },
     })
+    // Also covers utility redirects/404s whose page metadata may never render.
+    if (isUtilityPath(request.nextUrl.pathname)) {
+      response.headers.set("X-Robots-Tag", "noindex, follow")
+    }
     if (!cacheIdCookie) {
       response.cookies.set("_medusa_cache_id", cacheId, {
         maxAge: 60 * 60 * 24,
@@ -186,7 +192,7 @@ export async function middleware(request: NextRequest) {
   // If no country code is set, we redirect to the relevant region.
   if (!urlHasCountryCode && countryCode) {
     redirectUrl = `${request.nextUrl.origin}/${countryCode}${redirectPath}${queryString}`
-    response = NextResponse.redirect(`${redirectUrl}`, 307)
+    response = NextResponse.redirect(`${redirectUrl}`, 308)
   }
 
   return response

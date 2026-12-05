@@ -315,7 +315,7 @@ export function ProductHero({
         <p className="mb-4 font-din-arabic text-black/80 leading-relaxed text-sm">{children}</p>
       ),
       [BLOCKS.HEADING_1]: (node: any, children: any) => (
-        <h1 className="text-xl font-american-typewriter mb-4 text-black">{children}</h1>
+        <h2 className="text-xl font-american-typewriter mb-4 text-black">{children}</h2>
       ),
       [BLOCKS.HEADING_2]: (node: any, children: any) => (
         <h2 className="text-lg font-american-typewriter mb-3 text-black">{children}</h2>

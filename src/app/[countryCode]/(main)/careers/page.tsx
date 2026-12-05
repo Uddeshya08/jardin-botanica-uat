@@ -22,20 +22,6 @@ export default function CareersPage() {
 
   const countryCode = getCountryCode()
 
-  // Set page metadata on client side
-  useEffect(() => {
-    document.title = "Careers | Jardin Botanica"
-
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]')
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Join the Botanist's Lab at Jardin Botanica. We're looking for curious minds and restless hands across diverse disciplines."
-      )
-    }
-  }, [])
-
   // Handle scroll detection
   useEffect(() => {
     const handleScroll = () => {

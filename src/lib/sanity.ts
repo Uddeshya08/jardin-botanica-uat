@@ -1,5 +1,5 @@
 import { client } from "../sanity/lib/client"
-import { getJournalPath, type JournalArticleLink } from "./util/journal-url"
+import { getJournalPath, resolveLegacyJournalSlug, type JournalArticleLink } from "./util/journal-url"
 import type { SanityHomePage } from "types/sanity-home"
 import type {
   SanityBlog,
@@ -22,7 +22,7 @@ export async function getJournalArticleRouteSanity(
   return client.fetch(
     `*[_type in ["blog", "blogTemplate1"] && slug.current == $slug &&
       ($template == "" || _type == $template)][0]{_type, title, "slug": slug.current, category}`,
-    { slug, template: template || "" },
+    { slug: resolveLegacyJournalSlug(slug), template: template || "" },
     cacheOpts(60)
   )
 }
@@ -313,13 +313,17 @@ export async function getLatestJournalWithCoverSanity(
 export async function getPageSEOSanity(pageSlug: string): Promise<SanitySEO | null> {
   try {
     const seo = await client.fetch<SanitySEO | null>(
-      `*[_type == "pageSeo" && pageSlug == $pageSlug][0]{
+      `*[_type == "pageSeo" && lower(pageSlug) in $slugs] | order(select(lower(pageSlug) == $preferred => 0, 1))[0]{
         metaTitle,
         metaDescription,
         keywords,
         "shareImage": shareImage{"url": asset->url}
       }`,
-      { pageSlug },
+      {
+        preferred: pageSlug.toLowerCase(),
+        slugs: [pageSlug.toLowerCase(), ...(pageSlug === "living-material-the-world-of-jardin-botanica"
+          ? ["living-material-inside-the-world-of-jardin-botanica"] : [])],
+      },
       cacheOpts(3600)
     )
     return seo

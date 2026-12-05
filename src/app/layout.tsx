@@ -1,5 +1,6 @@
 import { getSEOBaseURL } from "@lib/util/env"
 import type { Metadata } from "next"
+import JsonLd from "@modules/common/components/json-ld"
 import GoogleAnalytics from "./components/GoogleAnalytics"
 import MicrosoftClarity from "./components/MicrosoftClarity"
 import MetaPixel from "./components/MetaPixel"
@@ -20,6 +21,16 @@ export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" data-mode="light" className="overflow-x-hidden">
       <body className="overflow-x-hidden">
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "OnlineStore", "@id": `${getSEOBaseURL()}/#organization`, name: "Jardin Botanica", url: getSEOBaseURL(),
+              description: "Jardin Botanica is a personal care and home fragrance brand creating botanical body and hand care, scented candles and home fragrances.",
+              sameAs: ["https://www.instagram.com/jardinbotanica/", "https://www.facebook.com/jardinbotanica/"] },
+            { "@type": "WebSite", "@id": `${getSEOBaseURL()}/#website`, name: "Jardin Botanica", url: getSEOBaseURL(),
+              publisher: { "@id": `${getSEOBaseURL()}/#organization` } },
+          ],
+        }} />
         <GoogleAnalytics />
         <MicrosoftClarity />
         <MetaPixel />

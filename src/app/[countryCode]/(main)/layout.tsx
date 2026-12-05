@@ -1,6 +1,6 @@
 import { listCartOptions, retrieveCart } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
-import { getBaseURL } from "@lib/util/env"
+import { getSEOBaseURL } from "@lib/util/env"
 import formatSummaryVariant from "@lib/util/format-summary-variant"
 import type { StoreCartShippingOption } from "@medusajs/types"
 import ScrollIndicator from "@modules/common/components/scroll-indicator"
@@ -14,7 +14,7 @@ import { LedgerProvider } from "app/context/ledger-context"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  metadataBase: new URL(getBaseURL()),
+  metadataBase: new URL(getSEOBaseURL()),
 }
 
 export default async function PageLayout(props: { children: React.ReactNode }) {

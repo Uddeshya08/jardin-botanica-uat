@@ -174,7 +174,7 @@ function InteractiveLabImage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative z-20 pointer-events-none"
           >
-            <h1
+            <h2
               className="font-american-typewriter text-white mb-4 sm:mb-6 text-xl sm:text-2xl lg:text-3xl"
               style={{
                 letterSpacing: "0.05em",
@@ -182,7 +182,7 @@ function InteractiveLabImage() {
               }}
             >
               Our Work
-            </h1>
+            </h2>
 
             <motion.div
               initial={{ width: 0 }}
@@ -496,12 +496,12 @@ function InteractiveLabImage() {
                               {hotspot.number}
                             </span>
                           </div>
-                          <h1
+                          <h2
                             className="font-american-typewriter text-2xl lg:text-3xl"
                             style={{ letterSpacing: "0.05em" }}
                           >
                             {hotspot.title}
-                          </h1>
+                          </h2>
                         </div>
                         <div className="space-y-3">
                           <p
@@ -635,11 +635,11 @@ function OriginStorySection() {
                 Est. 2025
               </span>
             </div>
-            <h1
+            <h2
               className="font-american-typewriter mb-4 sm:mb-6 text-xl sm:text-2xl lg:text-3xl min-h-[2.5rem] sm:min-h-[3rem]"
               style={{ letterSpacing: "0.05em" }}
             >
-              {displayedText}
+              <span className="sr-only">The Idea of a Lab</span><span aria-hidden="true">{displayedText}</span>
               {!isComplete && (
                 <motion.span
                   animate={{ opacity: [1, 0] }}
@@ -648,12 +648,12 @@ function OriginStorySection() {
                     repeat: Infinity,
                     repeatType: "reverse",
                   }}
-                  className="inline-block ml-1"
+                  aria-hidden="true" className="inline-block ml-1"
                 >
                   |
                 </motion.span>
               )}
-            </h1>
+            </h2>
             <div
               className="space-y-4 font-din-arabic text-black/70 leading-relaxed"
               style={{ letterSpacing: "0.1em" }}
@@ -731,11 +731,11 @@ function LivingStudySection() {
             className="lg:col-span-2"
             onViewportEnter={() => setIsInView(true)}
           >
-            <h1
+            <h2
               className="font-american-typewriter mb-6 sm:mb-8 text-xl sm:text-2xl lg:text-3xl min-h-[2.5rem] sm:min-h-[3rem]"
               style={{ letterSpacing: "0.05em" }}
             >
-              {displayedText}
+              <span className="sr-only">A Living Study</span><span aria-hidden="true">{displayedText}</span>
               {!isComplete && (
                 <motion.span
                   animate={{ opacity: [1, 0] }}
@@ -744,12 +744,12 @@ function LivingStudySection() {
                     repeat: Infinity,
                     repeatType: "reverse",
                   }}
-                  className="inline-block ml-1"
+                  aria-hidden="true" className="inline-block ml-1"
                 >
                   |
                 </motion.span>
               )}
-            </h1>
+            </h2>
             <div
               className="font-din-arabic text-black/70 leading-relaxed space-y-4"
               style={{ letterSpacing: "0.1em" }}
@@ -842,11 +842,11 @@ function FounderSection({
           className="text-center mb-10 sm:mb-12 lg:mb-16"
           onViewportEnter={() => setIsInView(true)}
         >
-          <h1
+          <h2
             className="font-american-typewriter text-xl sm:text-2xl lg:text-3xl min-h-[2.5rem] sm:min-h-[3rem]"
             style={{ letterSpacing: "0.05em" }}
           >
-            {displayedText}
+            <span className="sr-only">A Note from the Founder</span><span aria-hidden="true">{displayedText}</span>
             {!isComplete && (
               <motion.span
                 animate={{ opacity: [1, 0] }}
@@ -855,12 +855,12 @@ function FounderSection({
                   repeat: Infinity,
                   repeatType: "reverse",
                 }}
-                className="inline-block ml-1"
+                aria-hidden="true" className="inline-block ml-1"
               >
                 |
               </motion.span>
             )}
-          </h1>
+          </h2>
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -1065,7 +1065,9 @@ export function BotanistLabPage() {
         {/* Background Overlay - smooth natural gradient from top extending below center */}
         <div className="absolute inset-0 z-10" style={OVERLAY_GRADIENT_STYLE} />
 
-        <div className="relative z-20 text-center px-6 max-w-6xl w-full">
+        <h1 className="sr-only">The Botanist's Lab: Every formula begins as a question.</h1>
+        <p className="sr-only">{fullAnswerText}</p>
+        <div aria-hidden="true" className="relative z-20 text-center px-6 max-w-6xl w-full">
           <div className="flex flex-col items-center justify-center min-h-[400px]">
             <AnimatePresence mode="wait">
               {phase === 1 && (
@@ -1077,7 +1079,7 @@ export function BotanistLabPage() {
                   transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
                   className="w-full"
                 >
-                  <h1
+                  <div
                     className="font-american-typewriter text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl px-4"
                     style={{ letterSpacing: "0.05em" }}
                   >
@@ -1090,12 +1092,12 @@ export function BotanistLabPage() {
                           repeat: Infinity,
                           repeatType: "reverse",
                         }}
-                        className="inline-block ml-1"
+                        aria-hidden="true" className="inline-block ml-1"
                       >
                         |
                       </motion.span>
                     )}
-                  </h1>
+                  </div>
                 </motion.div>
               )}
 
@@ -1108,7 +1110,7 @@ export function BotanistLabPage() {
                   transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
                   className="w-full max-w-4xl px-4"
                 >
-                  <h1
+                  <div
                     className="font-american-typewriter text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl"
                     style={{ letterSpacing: "0.05em" }}
                   >
@@ -1121,12 +1123,12 @@ export function BotanistLabPage() {
                           repeat: Infinity,
                           repeatType: "reverse",
                         }}
-                        className="inline-block ml-1"
+                        aria-hidden="true" className="inline-block ml-1"
                       >
                         |
                       </motion.span>
                     )}
-                  </h1>
+                  </div>
                 </motion.div>
               )}
 
@@ -1139,7 +1141,7 @@ export function BotanistLabPage() {
                   transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
                   className="w-full max-w-4xl px-4"
                 >
-                  <h1
+                  <div
                     className="font-american-typewriter text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl text-center whitespace-pre-line"
                     style={{ letterSpacing: "0.05em" }}
                   >
@@ -1152,12 +1154,12 @@ export function BotanistLabPage() {
                           repeat: Infinity,
                           repeatType: "reverse",
                         }}
-                        className="inline-block ml-1"
+                        aria-hidden="true" className="inline-block ml-1"
                       >
                         |
                       </motion.span>
                     )}
-                  </h1>
+                  </div>
                 </motion.div>
               )}
 
@@ -1169,7 +1171,7 @@ export function BotanistLabPage() {
                   transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
                   className="flex flex-col items-center gap-8"
                 >
-                  <motion.h1
+                  <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
@@ -1177,7 +1179,7 @@ export function BotanistLabPage() {
                     style={{ letterSpacing: "0.05em" }}
                   >
                     {questionText}
-                  </motion.h1>
+                  </motion.div>
                   <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

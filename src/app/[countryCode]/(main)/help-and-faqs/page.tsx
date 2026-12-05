@@ -7,20 +7,6 @@ import { Navigation } from "../../../components/Navigation"
 export default function HelpFAQPage() {
   const [isScrolled, setIsScrolled] = useState(false)
 
-  // Set page metadata on client side
-  useEffect(() => {
-    document.title = "Help & FAQs | Jardin Botanica"
-
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]')
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Find answers to frequently asked questions about Jardin Botanica products, shipping, returns, and more."
-      )
-    }
-  }, [])
-
   // Handle scroll detection
   useEffect(() => {
     const handleScroll = () => {

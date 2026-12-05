@@ -7,6 +7,7 @@ import { deleteLineItem, updateLineItem } from "@lib/data/cart"
 import { getNavigation } from "@lib/data/contentful"
 import { convertToLocale } from "@lib/util/money"
 import { formatProductLabel } from "@lib/util/format-product-size"
+import { localizeHref } from "@lib/util/storefront-url"
 import type { HttpTypes } from "@medusajs/types"
 import { useAuth } from "app/context/auth-context"
 import { type CartItem, useCartItemsSafe } from "app/context/cart-items-context"
@@ -423,12 +424,7 @@ export function Navigation({
   }
 
   const prefixCountryCode = (href: string | undefined): string => {
-    if (!href || href === "#") return "#"
-    if (href.startsWith("http")) return href
-    href = href.replace(/\/blogs\/?$/, "/journal")
-    const countryCode = getCountryCode()
-    if (href.startsWith(`/${countryCode}/`)) return href
-    return href.startsWith("/") ? `/${countryCode}${href}` : `/${countryCode}/${href}`
+    return localizeHref(href?.replace(/\/blogs\/?$/, "/journal"), getCountryCode())
   }
 
   const handleHeartClick = () => {

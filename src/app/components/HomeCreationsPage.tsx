@@ -864,12 +864,12 @@ function HomeFragranceRitualSection() {
             THE RITUAL
           </p>
 
-          <h1
+          <h2
             className="font-american-typewriter text-2xl sm:text-3xl lg:text-4xl mb-6"
             style={{ letterSpacing: "0.05em" }}
           >
             A home fragrance ritual
-          </h1>
+          </h2>
 
           <p
             className="font-din-arabic text-black/70 leading-relaxed max-w-2xl mx-auto"

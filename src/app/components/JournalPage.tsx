@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight, Facebook, Instagram, Search, Twitter, X } fr
 import { AnimatePresence, motion } from "motion/react"
 import Link from "next/link"
 import { useParams } from "next/navigation"
+import { localizeHref } from "@lib/util/storefront-url"
 import { useEffect, useState } from "react"
 import {
   JOURNAL_CATEGORIES,
@@ -216,9 +217,9 @@ const Home = () => {
       {showStickyHeader && (
         <div className="fixed top-0 left-0 right-0 z-50 bg-[#FEFDF3]">
           <div className="w-full px-4 lg:px-0">
-            <h1 className="font-american-typewriter text-center text-2xl md:text-4xl lg:text-7xl tracking-tight py-2 lg:py-0">
+            <p aria-hidden="true" className="font-american-typewriter text-center text-2xl md:text-4xl lg:text-7xl tracking-tight py-2 lg:py-0">
               Le Botaniste
-            </h1>
+            </p>
 
             <div
               className="w-full mt-2 md:mt-4 lg:mt-8 pt-2"
@@ -453,7 +454,7 @@ const Home = () => {
                               transition={{ delay: index * 0.1, duration: 0.5 }}
                               className="group"
                             >
-                              <Link href={`/${countryCode}${blog.href}`}>
+                              <Link href={localizeHref(blog.href, countryCode)}>
                                 <div
                                   className="relative overflow-hidden mb-4"
                                   style={{ aspectRatio: "16/10" }}
@@ -506,7 +507,7 @@ const Home = () => {
                             animate={{ x: 0, opacity: 1 }}
                             transition={{ delay: 0.6, duration: 0.8 }}
                           >
-                            <Link href={`/${countryCode}${heroBlog.href}`}>
+                            <Link href={localizeHref(heroBlog.href, countryCode)}>
                               <div className="relative cursor-pointer">
                                 <div
                                   className="relative group w-full overflow-hidden"
@@ -664,7 +665,7 @@ const Home = () => {
                                     }}
                                   >
                                     <Link
-                                      href={`/${countryCode}${blog.href}`}
+                                      href={localizeHref(blog.href, countryCode)}
                                       className="hover:underline font-american-typewriter text-lg lg:text-xl"
                                     >
                                       {blog.title}
@@ -796,7 +797,7 @@ const Home = () => {
                                           transition={{ delay: 1.1, duration: 0.8 }}
                                         >
                                           <Link
-                                            href={`/${countryCode}${chunk[0].href}`}
+                                            href={localizeHref(chunk[0].href, countryCode)}
                                             className="relative w-full h-auto overflow-hidden block"
                                           >
                                             {/* Grayscale Base Image */}
@@ -830,7 +831,7 @@ const Home = () => {
                                         >
                                           <div>
                                             <Link
-                                              href={`/${countryCode}${chunk[0].href}`}
+                                              href={localizeHref(chunk[0].href, countryCode)}
                                               className="block"
                                             >
                                               <motion.h3
@@ -868,7 +869,7 @@ const Home = () => {
                                             transition={{ delay: 1.7, duration: 0.6 }}
                                           >
                                             <Link
-                                              href={`/${countryCode}${chunk[0].href}`}
+                                              href={localizeHref(chunk[0].href, countryCode)}
                                               className="text-sm font-american-typewriter font-medium text-gray-600 hover:underline inline-block uppercase tracking-wide"
                                             >
                                               Read more...
@@ -882,7 +883,7 @@ const Home = () => {
                                             transition={{ delay: 1.7, duration: 0.6 }}
                                           >
                                             <Link
-                                              href={`/${countryCode}${chunk[0].href}`}
+                                              href={localizeHref(chunk[0].href, countryCode)}
                                               className="text-sm lg:text-base font-american-typewriter font-medium text-gray-600 hover:underline inline-block uppercase tracking-wide"
                                             >
                                               Read more...
@@ -911,7 +912,7 @@ const Home = () => {
                                           transition={{ delay: 1.5, duration: 0.8 }}
                                         >
                                           <Link
-                                            href={`/${countryCode}${chunk[1].href}`}
+                                            href={localizeHref(chunk[1].href, countryCode)}
                                             className="relative w-full h-auto overflow-hidden block"
                                           >
                                             {/* Grayscale Base Image */}
@@ -945,7 +946,7 @@ const Home = () => {
                                         >
                                           <div>
                                             <Link
-                                              href={`/${countryCode}${chunk[1].href}`}
+                                              href={localizeHref(chunk[1].href, countryCode)}
                                               className="block"
                                             >
                                               <motion.h3
@@ -983,7 +984,7 @@ const Home = () => {
                                             transition={{ delay: 2.1, duration: 0.6 }}
                                           >
                                             <Link
-                                              href={`/${countryCode}${chunk[1].href}`}
+                                              href={localizeHref(chunk[1].href, countryCode)}
                                               className="text-sm font-american-typewriter font-medium text-gray-600 hover:underline inline-block uppercase tracking-wide"
                                             >
                                               Read more...
@@ -997,7 +998,7 @@ const Home = () => {
                                             transition={{ delay: 2.1, duration: 0.6 }}
                                           >
                                             <Link
-                                              href={`/${countryCode}${chunk[1].href}`}
+                                              href={localizeHref(chunk[1].href, countryCode)}
                                               className="text-sm lg:text-base font-american-typewriter font-medium text-gray-600 hover:underline inline-block uppercase tracking-wide"
                                             >
                                               Read more...
@@ -1019,7 +1020,7 @@ const Home = () => {
                                   >
                                     <div className="group">
                                       <Link
-                                        href={`/${countryCode}${chunk[2].href}`}
+                                        href={localizeHref(chunk[2].href, countryCode)}
                                         className="relative w-full h-64 md:h-80 lg:h-96 mb-4 lg:mb-6 overflow-hidden block"
                                       >
                                         {/* Grayscale Base Image */}
@@ -1049,7 +1050,7 @@ const Home = () => {
                                         transition={{ delay: 1.5, duration: 0.8 }}
                                       >
                                         <Link
-                                          href={`/${countryCode}${chunk[2].href}`}
+                                          href={localizeHref(chunk[2].href, countryCode)}
                                           className="block"
                                         >
                                           <motion.h3
@@ -1090,7 +1091,7 @@ const Home = () => {
                                           transition={{ delay: 2.0, duration: 0.6 }}
                                         >
                                           <Link
-                                            href={`/${countryCode}${chunk[2].href}`}
+                                            href={localizeHref(chunk[2].href, countryCode)}
                                             className="text-sm lg:text-base font-american-typewriter font-medium text-gray-600 hover:underline inline-block mt-2 uppercase tracking-wide"
                                           >
                                             READ MORE...
@@ -1144,7 +1145,7 @@ const Home = () => {
                         transition={{ delay: index * 0.1, duration: 0.5 }}
                         className="group text-left"
                       >
-                        <Link href={`/${countryCode}${blog.href}`}>
+                        <Link href={localizeHref(blog.href, countryCode)}>
                           <div
                             className="relative overflow-hidden mb-4"
                             style={{ aspectRatio: "16/10" }}
